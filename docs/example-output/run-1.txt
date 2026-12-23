@@ -1,0 +1,76 @@
+=== Sleeping Barber (FIFO) | chairs=3, customers=12, haircut=200 ms, seed=42 ===
+
+[  0.000s] Barber     : no customers -> SLEEPING
+[  0.019s] Customer 11: ARRIVES (arrival #1), queue position 1/3
+[  0.019s] Barber     : woken up
+[  0.019s] Barber   11: START haircut (arrival #1, waited 0 ms)
+[  0.056s] Customer  1: ARRIVES (arrival #2), queue position 1/3
+[  0.220s] Barber   11: DONE  haircut
+[  0.220s] Barber    1: START haircut (arrival #2, waited 164 ms)
+[  0.220s] Customer 11: leaves satisfied
+[  0.375s] Customer 12: ARRIVES (arrival #3), queue position 1/3
+[  0.420s] Barber    1: DONE  haircut
+[  0.420s] Barber   12: START haircut (arrival #3, waited 45 ms)
+[  0.420s] Customer  1: leaves satisfied
+[  0.533s] Customer  4: ARRIVES (arrival #4), queue position 1/3
+[  0.620s] Barber   12: DONE  haircut
+[  0.620s] Barber    4: START haircut (arrival #4, waited 87 ms)
+[  0.620s] Customer 12: leaves satisfied
+[  0.808s] Customer  2: ARRIVES (arrival #5), queue position 1/3
+[  0.820s] Barber    4: DONE  haircut
+[  0.820s] Barber    2: START haircut (arrival #5, waited 12 ms)
+[  0.820s] Customer  4: leaves satisfied
+[  0.874s] Customer  9: ARRIVES (arrival #6), queue position 1/3
+[  0.996s] Customer  3: ARRIVES (arrival #7), queue position 2/3
+[  1.005s] Customer  7: ARRIVES (arrival #8), queue position 3/3
+[  1.021s] Barber    2: DONE  haircut
+[  1.021s] Barber    9: START haircut (arrival #6, waited 147 ms)
+[  1.021s] Customer  2: leaves satisfied
+[  1.221s] Barber    9: DONE  haircut
+[  1.221s] Barber    3: START haircut (arrival #7, waited 225 ms)
+[  1.221s] Customer  9: leaves satisfied
+[  1.241s] Customer 10: ARRIVES (arrival #9), queue position 2/3
+[  1.246s] Customer  6: ARRIVES (arrival #10), queue position 3/3
+[  1.421s] Barber    3: DONE  haircut
+[  1.421s] Barber    7: START haircut (arrival #8, waited 417 ms)
+[  1.421s] Customer  3: leaves satisfied
+[  1.560s] Customer  5: ARRIVES (arrival #11), queue position 3/3
+[  1.620s] Customer  8: shop full -> LEAVES
+[  1.621s] Barber    7: DONE  haircut
+[  1.621s] Barber   10: START haircut (arrival #9, waited 381 ms)
+[  1.622s] Customer  7: leaves satisfied
+[  1.822s] Barber   10: DONE  haircut
+[  1.822s] Barber    6: START haircut (arrival #10, waited 575 ms)
+[  1.822s] Customer 10: leaves satisfied
+[  2.022s] Barber    6: DONE  haircut
+[  2.022s] Barber    5: START haircut (arrival #11, waited 462 ms)
+[  2.022s] Customer  6: leaves satisfied
+[  2.222s] Barber    5: DONE  haircut
+[  2.222s] Barber     : no customers -> SLEEPING
+[  2.222s] Customer  5: leaves satisfied
+[  2.223s] Barber     : closing shop
+
+=== RESULTS ===
+Customers          : 12
+Served             : 11
+Turned away        : 1
+Max queue length   : 3 / 3 chairs
+Avg waiting time   : 228.6 ms
+Max waiting time   : 575.3 ms
+Barber busy time   : 2.202 s
+Barber idle time   : 0.019 s
+Barber utilization : 99.0 %
+Total run time     : 2.223 s
+
+=== FAIRNESS VERIFICATION ===
+Service order (customer id)    : 11 1 12 4 2 9 3 7 10 6 5 
+Service order (arrival number) : 1 2 3 4 5 6 7 8 9 10 11 
+
+Check 1: service order = arrival order 1,2,3,...  : PASS
+Check 2: every customer who sat down was served   : PASS
+Check 3: served + turned away = total customers   : PASS
+Check 4: queue never exceeded the number of chairs: PASS
+
+Result: PASS - FIFO order preserved in this run
+
+SUMMARY,chairs=3,customers=12,haircut_ms=200,seed=42,served=11,turned_away=1,avg_wait_ms=228.6,max_wait_ms=575.3,idle_s=0.019,fifo=PASS

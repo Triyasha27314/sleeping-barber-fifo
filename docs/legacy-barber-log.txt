@@ -1,0 +1,48 @@
+[  0.000s] Barber: no customers -> SLEEPING
+[  0.001s] Customer 1: ARRIVES, queue position 1
+[  0.001s] Barber: woken up
+[  0.001s] Barber: START haircut for customer 1
+[  0.029s] Customer 2: ARRIVES, queue position 1
+[  0.038s] Barber: DONE  haircut for customer 1
+[  0.038s] Barber: START haircut for customer 2
+[  0.038s] Customer 1: leaves satisfied
+[  0.059s] Customer 3: ARRIVES, queue position 1
+[  0.070s] Customer 4: ARRIVES, queue position 2
+[  0.074s] Barber: DONE  haircut for customer 2
+[  0.074s] Barber: START haircut for customer 3
+[  0.074s] Customer 2: leaves satisfied
+[  0.085s] Customer 5: ARRIVES, queue position 2
+[  0.109s] Customer 6: ARRIVES, queue position 3
+[  0.127s] Barber: DONE  haircut for customer 3
+[  0.127s] Barber: START haircut for customer 4
+[  0.127s] Customer 3: leaves satisfied
+[  0.131s] Customer 7: ARRIVES, queue position 3
+[  0.153s] Customer 8: shop full -> LEAVES
+[  0.169s] Barber: DONE  haircut for customer 4
+[  0.169s] Barber: START haircut for customer 5
+[  0.169s] Customer 4: leaves satisfied
+[  0.172s] Customer 9: ARRIVES, queue position 3
+[  0.198s] Customer 10: shop full -> LEAVES
+[  0.215s] Barber: DONE  haircut for customer 5
+[  0.215s] Barber: START haircut for customer 6
+[  0.215s] Customer 5: leaves satisfied
+[  0.222s] Customer 11: ARRIVES, queue position 3
+[  0.255s] Barber: DONE  haircut for customer 6
+[  0.255s] Barber: START haircut for customer 7
+[  0.255s] Customer 6: leaves satisfied
+[  0.264s] Customer 12: ARRIVES, queue position 3
+[  0.301s] Barber: DONE  haircut for customer 7
+[  0.301s] Barber: START haircut for customer 9
+[  0.301s] Customer 7: leaves satisfied
+[  0.331s] Barber: DONE  haircut for customer 9
+[  0.332s] Barber: START haircut for customer 11
+[  0.332s] Customer 9: leaves satisfied
+[  0.362s] Barber: DONE  haircut for customer 11
+[  0.362s] Barber: START haircut for customer 12
+[  0.362s] Customer 11: leaves satisfied
+[  0.425s] Barber: DONE  haircut for customer 12
+[  0.425s] Barber: no customers -> SLEEPING
+[  0.425s] Customer 12: leaves satisfied
+[  0.426s] Barber: woken up
+[  0.426s] Barber: closing shop
+FIFO fairness: PASS
